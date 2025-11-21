@@ -1,0 +1,13 @@
+/ops/.terraform/
+/target/
+/tools/
+/web/*/node_modules/
+/web/.yarn/cache/
+/web/node_modules/
+/out/
+
+/.DS_Store
+/web/.yarn/install-state.gz
+
+# Example/test files
+example*.txt

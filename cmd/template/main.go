@@ -46,12 +46,10 @@ func main() {
 		},
 	}
 
-	// Flags
 	root.PersistentFlags().Bool(FlagVerbose, false, "Enable verbose logging")
 	root.PersistentFlags().String(FlagAddr, ":8080", "Listen address")
 	root.PersistentFlags().String(FlagStaticAssetsPath, "", "Absolute path to built frontend assets (served at /)")
 
-	// Bind flags to Viper
 	root.PersistentFlags().VisitAll(func(f *pflag.Flag) {
 		_ = viper.BindPFlag(f.Name, f)
 	})

@@ -13,18 +13,15 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 )
 
-// routes builds the chi router with demo endpoints.
 func (s *Server) routes() *chi.Mux {
 	r := chi.NewRouter()
 
-	// Global middleware
 	r.Use(middleware.RequestID)
 	r.Use(middleware.RealIP)
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
 	r.Use(middleware.Timeout(60 * time.Second))
 
-	// Health endpoints
 	r.Get("/api/v1/readyz", func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 	})
@@ -42,7 +39,6 @@ func (s *Server) routes() *chi.Mux {
 		})
 	}
 
-	// Demo API
 	r.Route("/api/v1", func(r chi.Router) {
 		r.Get("/echo", s.echo())
 
@@ -53,7 +49,6 @@ func (s *Server) routes() *chi.Mux {
 		})
 	})
 
-	// Static assets (SPA-friendly). Keep last.
 	if strings.TrimSpace(s.staticAssetsPath) != "" {
 		pattern, handler := route.ServeStaticAssets(s.staticAssetsPath)
 		r.Handle(pattern, handler)
@@ -123,5 +118,3 @@ func (s *Server) toggleTodo() http.HandlerFunc {
 		_ = json.NewEncoder(w).Encode(todo)
 	}
 }
-
-// static serving is delegated to internal/route.ServeStaticAssets
